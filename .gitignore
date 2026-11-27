@@ -1,0 +1,22 @@
+﻿# Research data and generated outputs
+data/
+reports/
+figures/
+docs/
+*.csv
+*.xlsx
+*.nii
+*.nii.gz
+*.dcm
+*.zip
+
+# Python environments and cache
+.venv/
+.venv_brain/
+__pycache__/
+*.py[cod]
+wheelhouse/
+
+# Local settings
+.env
+.vscode/

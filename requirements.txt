@@ -1,0 +1,16 @@
+﻿numpy
+pandas
+scipy
+matplotlib
+seaborn
+scikit-learn
+nibabel
+nilearn
+jupyterlab
+ipykernel
+pyyaml
+pytest
+tqdm
+joblib
+
+SimpleITK
