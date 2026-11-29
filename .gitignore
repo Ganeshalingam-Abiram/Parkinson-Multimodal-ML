@@ -1,22 +1,27 @@
-﻿# Research data and generated outputs
+﻿# PPMI data - never publish
 data/
-reports/
-figures/
-docs/
 *.csv
 *.xlsx
 *.nii
 *.nii.gz
 *.dcm
 *.zip
+*.json
+*.log
 
-# Python environments and cache
+# Allow only the three reviewed research reports
+reports/*
+!reports/PROJECT_METHODOLOGY.md
+!reports/PROJECT_RESULTS_SUMMARY.md
+!reports/FINAL_RESEARCH_REPORT.md
+
+# Keep other outputs private pending review
+figures/
+docs/
 .venv/
 .venv_brain/
 __pycache__/
 *.py[cod]
 wheelhouse/
-
-# Local settings
 .env
 .vscode/
