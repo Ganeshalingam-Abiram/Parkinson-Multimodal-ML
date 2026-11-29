@@ -43,9 +43,11 @@ Clinical features investigated:
 - Deep brain stimulation status (DBSYN)
 - Dyskinesia presence (DYSKPRES)
 
-MRI-derived features:
+MRI-derived features (eight global measurements):
 - Foreground volume
-- Intensity median
+- Mean intensity
+- Intensity standard deviation
+- Median intensity
 - Intensity 10th percentile
 - Intensity 90th percentile
 - Intensity skewness
@@ -71,9 +73,9 @@ The final 228-participant clinical benchmark used Ridge Regression with baseline
 
 Evaluation methods include:
 - Five-fold cross-validation
-- Repeated five-fold cross-validation
+- Repeated five-fold cross-validation (10 repeats) for the MRI pilot
 - Leave-one-out cross-validation (LOOCV) for the MRI pilot
-- Zero-change and mean-change reference benchmarks
+- Zero-change, mean-change and training-fold mean reference benchmarks
 - Bootstrap confidence intervals for MAE
 - Prediction error and stability analysis
 - Split conformal prediction with nominal 90% coverage
@@ -89,13 +91,22 @@ Clinical benchmark (228 participants):
 
 The clinical model showed a modest improvement over the zero-change reference.
 
-MRI pilot (32 participants):
+MRI pilot - LOOCV evaluation (32 participants):
 - MRI-only MAE: 5.6856
 - Clinical-only MAE: 6.0287
 - Combined MAE: 6.0245
 - Zero-change MAE: 5.5938
 
-The MRI-only and combined models did not outperform the zero-change benchmark on MAE.
+The MRI-only and combined configurations did not outperform the zero-change benchmark on MAE.
+
+MRI pilot - repeated five-fold cross-validation (10 repeats):
+- Clinical ElasticNet MAE: 5.9355 (SD 1.5763)
+- MRI ElasticNet MAE: 5.9960 (SD 1.5844)
+- Combined SVR MAE: 6.0482 (SD 1.6289)
+- Training-fold mean benchmark MAE: 5.7354
+- Zero-change benchmark MAE: 5.5933
+
+None of the fitted models outperformed either benchmark. The combined MRI and clinical configurations did not demonstrate an improvement over the clinical-only configuration. These results are exploratory and do not establish that MRI features improve prediction.
 
 Conformal prediction:
 - Single-split test coverage: 82.61%

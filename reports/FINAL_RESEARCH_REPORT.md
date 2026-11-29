@@ -147,7 +147,9 @@ The 32-participant MRI pilot compared four prediction configurations:
 
 Ridge Regression was evaluated using leave-one-out cross-validation (LOOCV). MAE, RMSE and R² were used to compare the configurations.
 
-Because of the small cohort size, the MRI pilot was treated as exploratory rather than as definitive evidence of imaging predictive value.
+A second evaluation used repeated five-fold cross-validation with 10 repeats and random seed 42. The same splits were used for clinical-only, MRI-only and combined configurations. ElasticNet, Random Forest and Support Vector Regression (SVR) were evaluated. Median imputation and feature standardisation were fitted within each training fold using a pipeline. A training-fold mean benchmark was also evaluated. An additional zero-change benchmark predicted no change in motor score using the same splits. Mean MAE, RMSE and R², together with their standard deviations, were calculated across the repeated folds.
+
+Because of the small cohort size, both MRI pilot evaluations were treated as exploratory rather than as definitive evidence of imaging predictive value.
 
 ## 3. Results
 
@@ -219,6 +221,27 @@ The zero-change benchmark achieved the lowest MAE in this pilot. The MRI-only an
 
 All three fitted model configurations had negative R² values. This indicates weak predictive performance relative to predicting the mean outcome in the LOOCV evaluation.
 
+A second evaluation of the same 32 participants used repeated five-fold cross-validation (10 repeats). The results below report the mean and standard deviation across the 50 validation folds.
+
+| Configuration | Model | MAE (mean ± SD) | RMSE (mean ± SD) | R² (mean ± SD) |
+|---|---|---:|---:|---:|
+| Clinical | ElasticNet | 5.9355 ± 1.5763 | 6.8610 ± 1.6464 | -0.2979 ± 0.3696 |
+| Clinical | Random Forest | 6.7284 ± 1.3754 | 7.6108 ± 1.3125 | -0.7802 ± 1.1288 |
+| Clinical | SVR | 6.3766 ± 1.6569 | 7.2652 ± 1.6910 | -0.4690 ± 0.4558 |
+| MRI | ElasticNet | 5.9960 ± 1.5844 | 6.9647 ± 1.6752 | -0.3278 ± 0.3475 |
+| MRI | Random Forest | 6.0744 ± 1.6618 | 7.2896 ± 1.7838 | -0.4764 ± 0.4883 |
+| MRI | SVR | 6.0705 ± 1.6565 | 7.0185 ± 1.7404 | -0.3685 ± 0.4740 |
+| Combined | ElasticNet | 6.2480 ± 1.5829 | 7.2400 ± 1.6689 | -0.4564 ± 0.4336 |
+| Combined | Random Forest | 6.2141 ± 1.7262 | 7.3611 ± 1.8230 | -0.5025 ± 0.4768 |
+| Combined | SVR | 6.0482 ± 1.6289 | 6.9639 ± 1.6832 | -0.3511 ± 0.4513 |
+| All configurations | Training-fold mean benchmark | 5.7354 ± 1.5626 | 6.6749 ± 1.6332 | -0.2167 ± 0.3300 |
+
+An additional zero-change benchmark, evaluated on the same repeated splits, achieved an MAE of 5.5933.
+
+Clinical ElasticNet had the lowest MAE among the fitted models (5.9355). However, it did not outperform either the zero-change benchmark (5.5933) or the training-fold mean benchmark (5.7354). All fitted models had negative mean R² values. The combined MRI and clinical configurations did not demonstrate an improvement over the clinical-only configuration or the benchmarks.
+
+These repeated cross-validation findings reinforce the exploratory nature of the 32-participant MRI pilot. They do not establish that MRI features improve prediction of 12-month motor score change.
+
 The pilot does not establish that MRI features have no predictive value. Its small sample size and limited global feature representation restrict the conclusions that can be drawn.
 
 ### 3.6 Summary of findings
@@ -229,8 +252,10 @@ The two analyses provide complementary but distinct findings:
 - The bootstrap analysis quantified uncertainty around the clinical model's pooled out-of-fold MAE.
 - The single-split conformal test coverage was below the nominal 90% target.
 - Repeated conformal splits produced a mean coverage near 90%, with noticeable variability.
-- The 32-participant MRI pilot did not demonstrate an MAE improvement over its zero-change benchmark.
-- The MRI pilot does not provide sufficient evidence to conclude that adding MRI features improves 12-month motor score prediction.
+- The 32-participant MRI pilot's LOOCV evaluation did not demonstrate an MAE improvement over its zero-change benchmark.
+- In repeated five-fold cross-validation, none of the fitted models outperformed the zero-change or training-fold mean benchmarks.
+- The combined MRI and clinical configurations did not demonstrate an improvement over the clinical-only configuration or the benchmarks.
+- These exploratory findings do not establish that MRI features improve 12-month motor score prediction.
 
 ## 4. Discussion
 
@@ -240,7 +265,7 @@ The main clinical analysis showed that a simple Ridge Regression model using bas
 
 An important methodological consideration is that baseline NP3TOT is both a predictor and a component of the outcome calculation, which subtracts the baseline score from the follow-up score. This mathematical coupling can contribute to associations between baseline scores and observed changes. Regression-to-the-mean effects may also influence the relationship. Consequently, the model's performance should not be interpreted as evidence that baseline severity alone captures the underlying biological progression process.
 
-The MRI pilot investigated whether global structural MRI measurements could contribute to prediction. The results did not show improvement over the zero-change benchmark. The small pilot cohort, global feature representation and potential imaging acquisition variability limit the strength of this finding.
+The MRI pilot investigated whether global structural MRI measurements could contribute to prediction. In the repeated five-fold cross-validation evaluation, none of the fitted models outperformed either the zero-change benchmark or the training-fold mean benchmark. Clinical ElasticNet achieved the lowest MAE among the fitted models (5.9355), but its error remained higher than both benchmarks. The MRI-only and combined configurations also failed to demonstrate an improvement over the benchmarks. These findings do not provide evidence that adding the available global MRI features improved prediction in this small pilot. However, the small cohort, global feature representation and potential imaging acquisition variability limit the strength and generalisability of this finding.
 
 The uncertainty analysis provides additional information beyond point prediction metrics. The bootstrap confidence interval describes uncertainty in the estimated pooled MAE. Conformal prediction provides a framework for constructing prediction intervals, but the single-split test coverage was below the nominal target and the intervals were relatively wide. Repeated-split coverage was closer to the target on average, but it varied and was not evaluated on an independent external cohort.
 
@@ -252,7 +277,7 @@ Overall, the findings support a cautious conclusion: traditional machine learnin
 2. **No external validation:** The reported evaluations do not establish generalisability to an independent cohort or clinical setting.
 3. **Mathematical coupling:** Baseline NP3TOT is included in both the predictor and the calculation of the change outcome. This can contribute to associations and regression-to-the-mean effects.
 4. **Observed clinical score changes:** MDS-UPDRS Part III differences may reflect assessment variability, medication state and other clinical factors, not only underlying disease progression.
-5. **Limited MRI representation:** The six MRI features are global intensity and volume statistics rather than detailed regional anatomical measurements.
+5. **Limited MRI representation:** The eight MRI features are global intensity and volume statistics rather than detailed regional anatomical measurements.
 6. **MRI pilot size:** The 32-participant pilot is too small to support strong conclusions about the predictive contribution of imaging.
 7. **Prediction interval width:** The conformal intervals were relatively wide, limiting their usefulness for precise individual-level estimates.
 8. **Coverage variability:** The single-split conformal test coverage was below the nominal target, and repeated-split results reused participants.
@@ -264,7 +289,7 @@ This research implemented a traditional machine learning workflow to investigate
 
 The main clinical benchmark included 228 participants. Ridge Regression using baseline NP3TOT achieved an MAE of 6.8423 and an R² of 0.1113 in five-fold cross-validation, with a modest improvement over the zero-change benchmark.
 
-A separate 32-participant MRI pilot compared MRI-only, clinical-only and combined feature configurations. These models did not demonstrate improvement over the zero-change benchmark.
+A separate 32-participant MRI pilot compared MRI-only, clinical-only and combined feature configurations. In the repeated five-fold cross-validation evaluation, none of the fitted models outperformed either the zero-change benchmark or the training-fold mean benchmark. The combined MRI and clinical configurations did not demonstrate an advantage over the clinical-only configuration.
 
 Bootstrap and conformal analyses provided additional assessment of prediction error and interval uncertainty. However, the single-split conformal test coverage was below the nominal target, and the resulting intervals were relatively wide.
 
@@ -283,6 +308,8 @@ Key research outputs include:
 - `reports/models/clinical_228_conformal_test_corrected.csv`
 - `reports/models/clinical_228_conformal_repeated_30.csv`
 - `reports/models/mri_32_final_benchmark.csv`
+- `reports/models/repeated_cv_fold_results.csv`
+- `reports/models/repeated_cv_summary.csv`
 - `reports/PROJECT_METHODOLOGY.md`
 - `reports/PROJECT_RESULTS_SUMMARY.md`
 
